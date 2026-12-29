@@ -113,3 +113,17 @@ fn validation_and_config(){
     AssertEq(q.TimeScalePercent, 200);
     AssertEq(tm.Update(q, 5), 1); // once fires at scaled 10, repeat remains 10
 }
+
+@Test
+fn lookup_tracks_updates_and_drained_events_are_independent() {
+    const b = tm.New();
+    const id = tm.Repeat(b, "unit", 100, 100);
+    const entry = tm.Find(b, id);
+    AssertEq(tm.Update(b, 100), 1);
+    const first = tm.DrainEvents(b);
+    AssertEq(tm.Update(b, 100), 1);
+    AssertEq(entry.FiredCount, 2);
+    AssertEq(first.Len(), 1);
+    AssertEq(first.Get(0).AtMs, 100);
+    AssertEq(tm.DrainEvents(b).Get(0).AtMs, 200);
+}
