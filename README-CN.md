@@ -4,7 +4,7 @@
 
 BlackEngine 整数毫秒确定性计时器运行时：一次性与重复计时器、按 owner 暂停、全局暂停、时间缩放（0..1000%）、暂停与校验错误、带累计时间戳的触发事件、JSON 配置。
 
-属于 `BlackEngine-*` 游戏引擎专属库家族。JSON 解析与资源校验依赖 `wang-json`（`wjson`）。
+属于 `BlackEngine-*` 游戏引擎专属库家族。JSON 解析与资源校验依赖 `wang-json`（`WangJson`）。
 
 ## 特性
 
@@ -25,7 +25,7 @@ BlackEngine-Timer/
 ├── README-CN.md
 ├── src/
 │   ├── Lib.wang          # 运行时 API（入口）
-│   ├── Resources.wang    # manifest/config 校验（wjson）
+│   ├── Resources.wang    # manifest/config 校验（WangJson）
 │   └── resources/        # 库自带的默认资源
 │       ├── manifest.json
 │       └── default-timers.json
@@ -47,7 +47,7 @@ BlackEngine-Timer/
 
 - 默认资源：`src/resources/manifest.json`、`src/resources/default-timers.json`；测试夹具：`tests/resources/sample-timers.json`
 - 测试：`Timer.test.wang`（3）、`Resources.test.wang`（1）、`Fixture.test.wang`（1）
-- 全部测试在 VM 与 native 模式均通过（`wang test` / `wang test --native`）
+- 参见下方 Wang 1.0.11 实测范围。
 - 在库根目录执行：
 
 ```bash
@@ -58,3 +58,9 @@ wang test --native tests/Timer.test.wang
 ## 许可证
 
 见 `LICENSE`。
+
+## Wang / BlackEngine 兼容范围
+
+要求 Wang **1.0.11**，声明 BlackEngine **>=0.5.0**。以 `wang-toolchain.toml`、`blackengine-module.toml` 和不可变 v3 `wang.lock` 为准；`WangJson` 固定提交 `773cb30ac82968053c8108b3193bffce6f522b84`，不得隐式更新锁文件。
+
+官方 Wang v1.0.11 Mac ARM64（`CWANG=0`）实测：严格所有权检查通过；Source VM、WBC、Native 各 **6/6**，覆盖 `Timer.test.wang`、`Fixture.test.wang`、`Resources.test.wang`。这是本库的定向验证，并不代表未来引擎版本或其它目标已验证。
