@@ -1,6 +1,6 @@
 [package]
 name = "blackengine-timer"
-version = "0.1.0"
+version = "0.1.1"
 entry = "src/Lib.wang"
 description = "Engine timer runtime for BlackEngine: one-shot and repeating timers, per-timer and owner pause, global pause, time scale, deterministic integer-ms updates, events, JSON config"
 authors = ["Neko"]
